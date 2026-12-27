@@ -1,0 +1,168 @@
+# Glove Forms — tradução para o inglês (os textos da glove-ui ficam no repositório dela).
+# A chave (msgid) é o texto em português que está no código.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Abas"
+msgstr "Tabs"
+
+msgid "Abrir…"
+msgstr "Open…"
+
+msgid "Abrir no Glove Code"
+msgstr "Open in Glove Code"
+
+msgid "Apagar"
+msgstr "Delete"
+
+msgid "A tela não abre"
+msgstr "The screen does not open"
+
+msgid "Botão"
+msgstr "Button"
+
+msgid "Caixa de marcar"
+msgstr "Checkbox"
+
+msgid "Campo"
+msgstr "Field"
+
+msgid "Coluna"
+msgstr "Column"
+
+msgid "Contêineres"
+msgstr "Containers"
+
+msgid "Desenhar"
+msgstr "Design"
+
+msgid "Desenhar ou Testar"
+msgstr "Design or Try"
+
+msgid "Desfazer"
+msgstr "Undo"
+
+msgid "Deslizante"
+msgstr "Slider"
+
+msgid "Entrada"
+msgstr "Input"
+
+msgid "Grade"
+msgstr "Grid"
+
+msgid "Linha"
+msgstr "Row"
+
+msgid "Linha {} do arquivo"
+msgstr "Line {} of the file"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Não deu para salvar: {}"
+msgstr "Could not save: {}"
+
+msgid "Nova Tela"
+msgstr "New Screen"
+
+msgid "O arquivo mudou fora do Glove Forms."
+msgstr "The file changed outside Glove Forms."
+
+msgid "O Glove Code não está instalado."
+msgstr "Glove Code is not installed."
+
+msgid "Opções"
+msgstr "Options"
+
+msgid "Outros"
+msgstr "Others"
+
+msgid "O XML tem um erro na linha {}, coluna {}: {}"
+msgstr "The XML has an error on line {}, column {}: {}"
+
+msgid "Painel"
+msgstr "Panel"
+
+msgid "Parágrafo"
+msgstr "Paragraph"
+
+msgid "Progresso"
+msgstr "Progress"
+
+msgid "Recarregar"
+msgstr "Reload"
+
+msgid "Refazer"
+msgstr "Redo"
+
+msgid "Rolagem"
+msgstr "Scroll"
+
+msgid "Rótulo"
+msgstr "Label"
+
+msgid "Salvar Como…"
+msgstr "Save As…"
+
+msgid "Salve a tela antes de abri-la no Glove Code."
+msgstr "Save the screen before opening it in Glove Code."
+
+msgid "Salvo."
+msgstr "Saved."
+
+msgid "Sem título"
+msgstr "Untitled"
+
+msgid "Senha"
+msgstr "Password"
+
+msgid "Separador"
+msgstr "Separator"
+
+msgid "tela.gform"
+msgstr "screen.gform"
+
+msgid "Testar"
+msgstr "Try"
+
+msgid "Texto"
+msgstr "Text"
+
+msgid "Texto longo"
+msgstr "Long text"
+
+msgid "Texto pequeno"
+msgstr "Small text"
+
+msgid "Título"
+msgstr "Title"
+
+msgid "uso: gforms [tela.gform]"
+msgstr "usage: gforms [screen.gform]"
+
+msgid "Salvar"
+msgstr "Save"
+
+msgid "Abrir"
+msgstr "Open"
+
+msgid "Arquivo"
+msgstr "File"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Tela"
+msgstr "Screen"
+
+msgid "Espaço"
+msgstr "Space"
+
+msgid "Busca"
+msgstr "Search"
+
+msgid "Lista"
+msgstr "List"

@@ -1,0 +1,3 @@
+# Translations of Glove Forms (added to those of glove-ui at build time).
+[env]
+GLOVE_LOCALES = { value = "locales", relative = true }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-glove-form">
+    <sub-class-of type="application/xml"/>
+    <comment>Glove Forms screen</comment>
+    <comment xml:lang="pt">Tela do Glove Forms</comment>
+    <comment xml:lang="pt_BR">Tela do Glove Forms</comment>
+    <glob pattern="*.gform"/>
+  </mime-type>
+</mime-info>

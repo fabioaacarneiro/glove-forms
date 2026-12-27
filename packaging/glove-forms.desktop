@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Glove Forms
+GenericName=Screen Designer
+GenericName[pt]=Desenhador de Telas
+GenericName[pt_BR]=Desenhador de Telas
+Comment=Draw the screens of Glove apps
+Comment[pt]=Desenhe as telas dos apps do Glove
+Comment[pt_BR]=Desenhe as telas dos apps do Glove
+Icon=glove-forms
+Exec=gforms %f
+Terminal=false
+Categories=Development;GUIDesigner;
+Keywords=form;screen;designer;gui;rad;tela;formulario;
+StartupWMClass=glove.Forms
+MimeType=application/x-glove-form;
