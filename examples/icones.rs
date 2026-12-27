@@ -11,7 +11,7 @@ fn main() {
         let out = dir.join(format!("hicolor/{n}x{n}/apps"));
         std::fs::create_dir_all(&out).unwrap();
         let mut c = Canvas::new(n as f32, n as f32, 1.0).expect("canvas");
-        icons::draw(&mut c, &fonts, icons::Icon::Window, 0.0, 0.0, n as f32, None);
+        icons::draw(&mut c, &fonts, icons::Icon::Forms, 0.0, 0.0, n as f32, None);
         c.pm.save_png(out.join("glove-forms.png")).unwrap();
     }
     println!("{}", dir.display());
