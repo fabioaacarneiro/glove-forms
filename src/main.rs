@@ -295,12 +295,21 @@ impl Designer {
     }
 
     /// Where something dropped at `p` goes, and the line that shows it.
-    fn drop_at(&self, p: (f32, f32)) -> Option<(Drop, Rect)> {
+    fn drop_at(&self, p: (f32, f32), body: Rect) -> Option<(Drop, Rect)> {
         let f = self.form.as_ref()?;
         let rects = f.rects();
-        // The deepest component under the pointer (the rects come from the outer to the inner).
-        let (hit, hr) = *rects.iter().filter(|(_, r)| r.contains(p)).next_back()?;
         let nodes = f.nodes();
+        // The deepest component under the pointer (the rects come from the outer to the inner).
+        let Some(&(hit, hr)) = rects.iter().filter(|(_, r)| r.contains(p)).next_back() else {
+            // The empty part of the window, below what is there: the end of the screen.
+            let kids = &nodes[0].children;
+            let last = kids.last().and_then(|c| rects.iter().find(|(k, _)| k == c)).map(|(_, r)| *r);
+            let line = match last {
+                Some(l) => Rect::new(l.x, l.y + l.h + 1.0, l.w.max(40.0), 2.0),
+                None => Rect::new(body.x + 20.0, body.y + 20.0, body.w - 40.0, 2.0),
+            };
+            return Some((Drop { parent: 0, index: kids.len() }, line));
+        };
         let horiz = |i: usize| matches!(nodes[i].tag.as_str(), "linha" | "grade");
         let rect_of = |i: usize| rects.iter().find(|(k, _)| *k == i).map(|(_, r)| *r);
         if is_container(&nodes[hit].tag) && nodes[hit].tag != "abas" {
@@ -526,7 +535,7 @@ impl Designer {
         }
         // Dragging something: where it would go.
         let dragging = matches!(self.drag, Some(Drag::New(_) | Drag::Move(_)));
-        let target = if dragging && over { self.drop_at(p) } else { None };
+        let target = if dragging && over { self.drop_at(p, body) } else { None };
         if let Some((_, line)) = target {
             ui.c.fill(rrect(line.x, line.y, line.w, line.h, 1.0), &solid(accent));
         }
