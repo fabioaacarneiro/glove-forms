@@ -145,7 +145,10 @@ anchors a component already has, and only holds to the parent the sides without 
 It is a picture of the component with its four sides, like the one in Android Studio:
 - click a circle to add or remove the rule of that side (added rules go to the parent);
 - type a margin in the field of each side;
-- move the **bias** sliders to place a component held between two anchors.
+- move the **bias** sliders to place a component held between two anchors. The value shows
+  over the slider, and the marks at 0, 25, 50, 75 and 100% **hold the thumb**: let it go near
+  one (within 3%) and it is exactly that one, so the middle is easy to hit. Dragging the
+  component on the screen holds at the same marks.
 
 ---
 
@@ -162,7 +165,7 @@ align to it.
 | Item | What it does |
 |---|---|
 | **Anchor to the parent ▸** Left / Right / Top / Bottom / All four sides | Holds that side to the edge of the parent, with the margin of where it is now. |
-| **Center ▸** Horizontally / Vertically / Both | Holds both sides to the parent with no margin and no bias: in the middle. |
+| **Center ▸** Horizontally / Vertically / Both | Puts the bias in the middle. The anchors and the **margins** the component has stay (the space it keeps from each side); a side without an anchor is held to the parent. |
 | **Stretch ▸** Horizontally / Vertically | Sets the size to `match` between the anchors the component has; a side without one is held to the parent. The component fills the space and follows the window. |
 | **Stretch ▸** Width / Height of the content | The way back: the size is `wrap` again, the anchors stay. |
 | **Align to the first ▸** Left edges / Right edges / Top edges / Bottom edges / Horizontal centers / Vertical centers / Text baselines | Each other selected component gets the rule that puts its side on the same side of the first one (`start="name.start"`, `baseline="name"`…). |
