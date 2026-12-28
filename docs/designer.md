@@ -225,6 +225,71 @@ of the preview: pick **Compact** to see the narrow one. Editing in the designer 
 changes the base attributes. To change a variant, use **Organize ▸ Narrow screens** or write
 its `<set>` tags in the code.
 
+## 5b. Menus
+
+The menus of the app go in the menu bar of Glove, at the top of the screen, not inside the
+window. The designer draws that bar **above the preview window**:
+- the name of the app (the title of the screen), in bold;
+- the menus of the file, in their order;
+- Window;
+- a **+**.
+
+What you see is what the app gets. The parts Glove puts by itself are shown faded: About, Hide
+and Quit in the menu of the app, and Minimize and Zoom in Window. Shortcuts are written ⌃⇧S, as
+in the bar.
+
+### Making menus
+
+- **The first menu.** Click the **+** of the bar and pick **Menu**. The `<menubar>` is created
+  with it, holding a first item.
+- **A menu of the bar.** **+ ▸ Menu** again, or **Menu da barra** in the palette.
+- **Items in the menu of the app or in Window.** Open it on the bar and use **+ Item** at its
+  bottom, or pick **+ ▸ Item no menu do app / Item no menu Janela**. The `<menu role="app">`
+  or `role="window"` is made for you.
+- **Inside an open menu.** The row at its bottom puts an **Item**, a **Submenu** (with a first
+  item) or a **Separator**. The new part is selected.
+- **From the palette.** The **Menus** group of the palette does the same: the part goes into
+  the selected menu, or after the selected item.
+
+### Changing them
+
+- **Open and select.** Click a title to open its menu. Click a row to select it, and a submenu
+  opens beside its row. A part selected in the tree or in a warning opens its menus too.
+- **The attributes panel** shows only what matters for the part:
+  - an item: text, id, shortcut, kind (plain or with a mark), shown, can be chosen;
+  - a menu: title, id, shown, can be chosen; a menu of the bar also has its role.
+  - To set the shortcut, click its field and press the keys. **×** takes it out.
+- **The id follows the text.** A new item is `item`, `item2`…; as you type its text, the id
+  becomes `export_pdf` from "Export PDF". Once you write an id of your own, it stays.
+- **"No código"** shows the calls for that item: `form.clicked("save")`, `form.checked(…)`,
+  `form.set(…, "enabled", "no")`.
+- **Order.** Drag a row up or down; a line shows where it goes. Drag it over another title to
+  drop it in that menu. Menus of the bar are dragged sideways. The keys and the right button do
+  the same (below).
+- **Right button on a part:** move up/down (or left/right on the bar), move to another menu,
+  duplicate, delete.
+
+| Key (a part of the menus selected) | Does |
+|---|---|
+| ↑ ↓ (← → on the bar) | Selects the one before or after |
+| → on a submenu (↓ on the bar) | Goes into it |
+| ← in a submenu | Back to the submenu row |
+| Alt with the arrows | Moves it |
+| Ctrl+D, Ctrl+C / Ctrl+V, Delete | Duplicate, copy and paste, delete |
+
+### In Test
+
+The bar works:
+- a title opens its menu;
+- a submenu opens under the pointer;
+- choosing an item is what `form.clicked(id)` sees in the app, and an item with a mark
+  changes it.
+
+The status line says which item was chosen and its id. In Test, disabled and hidden parts look
+and act as in the app.
+
+The warnings of the menus are in section 6.
+
 ## 6. Warnings
 
 The strip under the screen lists what the rules cannot place:
@@ -234,6 +299,20 @@ The strip under the screen lists what the rules cannot place:
 - a circle of rules (A below B below A).
 
 **Fix** infers the missing rules for that component. A click on a warning selects the component.
+
+The menus have warnings of their own, and the parts with one get an orange dot on the bar and in
+the menu:
+- an empty menu;
+- a loose separator;
+- an item without an id;
+- the same shortcut twice;
+- a shortcut with Super, or a key that writes in the fields;
+- a submenu inside a submenu;
+- repeated or too long names;
+- too many menus for the bar.
+
+The app shows the menus without these faults. The list, and what the app does with each, is in
+the format guide, `ui/docs/gform.md` §11b.
 
 ## 7. Glove Code
 
