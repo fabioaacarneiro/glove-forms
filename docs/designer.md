@@ -1,0 +1,207 @@
+# Glove Forms: the designer guide
+
+Glove Forms (`gforms`) draws the screens of Glove apps. It works the way the layout editor of
+Android Studio does. You drop components on a screen, hold each side to the parent or to
+another component, and the screen keeps its shape at any window size.
+
+Every change is a change of the `.gform` text, and only of its place in the text. Comments, the
+order of the attributes and your indentation stay as they were. For the format itself (each
+tag, attribute and value), see
+[docs/gform.md in glove-ui](https://github.com/fabioaacarneiro/glove-ui/blob/main/docs/gform.md).
+
+```
+gforms [screen.gform]
+```
+
+---
+
+## 1. The window
+
+```
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Open  Save   Undo  Redo   Open in Glove Code     [Design|Test] [Code|Split|Design] │
+├────────────┬──────────────────────────────────────────────────┬──────────────┤
+│ Palette    │ [From the file ▾] [Organize] [Infer rules] [ ] RTL │ <button>     │
+│ (search)   │                                                  │ ┌──────────┐ │
+│            │          ┌──── the screen ─────────┐             │ │ rules box│ │
+│ Tree       │          │                         │             │ └──────────┘ │
+│            │          └─────────────────────◢───┘             │ Attributes   │
+│            │  warnings (with Fix)                             │ Layout       │
+└────────────┴──────────────────────────────────────────────────┴──────────────┘
+```
+
+**Modes**, on the top right, as in Android Studio:
+- **Code** (Ctrl+1): only the XML, with colors.
+- **Split** (Ctrl+2): the XML on the left and the screen on the right. A change on either side
+  shows on the other at once.
+- **Design** (Ctrl+3): only the designer.
+
+**Design / Test** (Ctrl+T): in Test mode the screen works for real. You can type in the fields,
+click the buttons and switch the tabs.
+
+The left panel:
+- **Palette:** the components, grouped as Layout, Helpers, Text, Input and Others. Type in the
+  search box to find one.
+- **Tree:** every component of the file, inside its container. A click selects one, and a dot
+  marks one with a warning.
+
+The right panel:
+- **Rules box:** shown for a component inside a `<constraints>` (see §3).
+- **Attributes:** the component's own attributes.
+- **Layout:** sizes, margins, padding, anchors, chains and weights.
+- **Search attribute** filters both lists. **Delete** removes the component.
+
+---
+
+## 2. Adding components
+
+- **Drag from the palette** to the screen:
+  - in a `<constraints>`, the component goes where you drop it, already anchored to the top and
+    the start of the parent with the margins of that point;
+  - in a `<column>` or `<row>`, a blue line shows where it will go between the others.
+- **Click in the palette** to add it to the selected container (or after the selected
+  component).
+
+A new screen (Ctrl+N) starts with a `<constraints>` that fills the window, as a new layout in
+Android Studio does.
+
+---
+
+## 3. Placing by rules (inside `<constraints>`)
+
+Select a component and it shows:
+- **four circles, one on each side.** A filled circle has a rule, an empty one has none;
+- **the rule lines** going to their targets, with the margin written on them (a zigzag line
+  means a margin);
+- **the corner handles**, to change the size.
+
+### Anchor a side
+1. Drag a circle.
+2. The sides it can hold to light up: the edges of the parent, the sides of other components
+   and the guides. The target under the pointer turns green.
+3. Let go. The rule is made with the margin of where the component already is, so nothing
+   jumps.
+   - With one side held, the component keeps its distance from that side.
+   - With both opposite sides held, it is held between them. Its place becomes the **bias**.
+
+To **take a rule out**, click a filled circle.
+
+### Move
+Drag the component.
+- With one anchor on an axis, the drag changes the margin.
+- Held between two anchors, the drag changes the bias.
+- Near an edge, a center or another component's side, it **snaps**, and a pink line shows
+  where.
+- With no anchor on an axis, the designer makes one to the parent.
+
+### Size
+Drag a corner handle to set a fixed size. In the rules box, click the symbol inside the box to
+cycle the mode of each axis:
+
+| Symbol | Mode | XML |
+|---|---|---|
+| straight lines | fixed | `width="120"` |
+| arrows in | as big as the content | `width="wrap"` |
+| springs | between the anchors | `width="match"` |
+| arrows out | the whole parent | `width="fill"` |
+
+### The rules box
+It is a picture of the component with its four sides, like the one in Android Studio:
+- click a circle to add or remove the rule of that side (added rules go to the parent);
+- type a margin in the field of each side;
+- move the **bias** sliders to place a component held between two anchors.
+
+---
+
+## 4. Organize
+
+To open the menu, use one of these:
+- **Organize** in the bar over the screen;
+- the **right button** on a component;
+- the menu bar: **Screen ▸ Organize**.
+
+**Shift+click** selects more components. The first one stays the main selection: the others
+align to it.
+
+| Item | What it does |
+|---|---|
+| **Anchor to the parent ▸** Left / Right / Top / Bottom / All four sides | Holds that side to the edge of the parent, with the margin of where it is now. |
+| **Center ▸** Horizontally / Vertically / Both | Holds both sides to the parent with no margin and no bias: in the middle. |
+| **Stretch ▸** Horizontally / Vertically | Holds both sides to the parent and sets the size to `match`. The component fills the space and follows the window. |
+| **Align to the first ▸** Left edges / Right edges / Top edges / Bottom edges / Horizontal centers / Vertical centers / Text baselines | Each other selected component gets the rule that puts its side on the same side of the first one (`start="name.start"`, `baseline="name"`…). |
+| **Chain ▸** Horizontal or vertical: spread / spread-inside / packed | Links the selection to each other in both directions, in the order they are on the screen, with the ends held to the parent. The first one gets `chain-h` (or `chain-v`). |
+| **Wrap in ▸** Column / Row / Stack / Constraints | Puts the selection inside a new container. In a `<constraints>`, the new container is held to the nearest edges of the parent, where the selection was. In a column, row or stack, the components lose their own rules and follow the container instead. The selection must be one after the other in the file (see the tree). |
+| **Clear the rules of the selection** | Takes out the anchors, margins, biases and chains of the selection. A `match` size becomes the size it had. |
+| **Clear all the rules** | The same, for every component in every `<constraints>`. |
+| **Infer rules** | Each component with no rule on an axis gets one: to the nearest component before it, or to the parent. The margin is the distance it has now. |
+
+### Stacking: "one below the other"
+Android has LinearLayout, and the `.gform` has `<column>` (vertical) and `<row>`
+(horizontal). Select the components and use **Wrap in ▸ Column**. In a column:
+- `spacing` sets the space between the children;
+- `gravity` places them (`center`, `end`…);
+- `weight` on a child shares the space left over;
+- `align` on a child places it across the column.
+
+`<stack>` puts the children one over the other, like the FrameLayout. Use it for a badge over a
+picture or a button floating on a list.
+
+---
+
+## 5. Seeing other sizes and languages
+
+- **The size menu** (`From the file`) offers:
+  - the file's own size;
+  - Compact 360×800, Medium 700×900 and Expanded 1280×800 (the size classes of Android);
+  - Full HD.
+- **The corner of the preview window** can be dragged to any size. The rules follow it, and
+  the file does not change.
+- **RTL** (right to left) lays the screen out as in Arabic or Hebrew: `start` and `end` change
+  sides.
+
+## 6. Warnings
+
+The strip under the screen lists what the rules cannot place:
+- a component with no anchor on an axis;
+- an anchor to an id that does not exist;
+- a wrong value;
+- a circle of rules (A below B below A).
+
+**Fix** infers the missing rules for that component. A click on a warning selects the component.
+
+## 7. Glove Code
+
+A `.gform` opened in Glove Code has the same three modes on top of the tab: Code, Split and
+Design. Split is the default. It is the same designer, editing the text of the tab:
+- one drag is one undo step (Ctrl+Z);
+- the tab is marked as changed;
+- Ctrl+S saves.
+
+**Open in Glove Forms** opens the file in its own window.
+
+A new project with a screen: **File ▸ New Project ▸ Rust ▸ Glove Forms**. The screen is
+`screens/main.gform`, and the window takes its size from the `<screen>`.
+
+## 8. Keys
+
+| Key | Action |
+|---|---|
+| Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Shift+S | New, open, save, save as |
+| Ctrl+Z / Ctrl+Shift+Z (Ctrl+Y) | Undo / redo (one step per drag or per change of the menu) |
+| Ctrl+1 / Ctrl+2 / Ctrl+3 | Code / Split / Design |
+| Ctrl+T | Design or Test |
+| Delete | Delete the selection |
+| Esc | Deselect |
+| Shift+click | Add to (or remove from) the selection |
+| Right button | The Organize menu |
+
+## 9. Old files in Portuguese
+
+Screens written before the format became English (`<tela>`, `<botao texto="…">`,
+`topo="pai.topo"`) open as they are. When the designer changes an attribute that is already in
+the file, it keeps the name the file uses and writes the value in English. New attributes are
+written in English. To convert a whole file at once:
+
+```
+python3 ui/tools/gform-en.py screens/main.gform
+```
