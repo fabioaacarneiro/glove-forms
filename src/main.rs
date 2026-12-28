@@ -19,7 +19,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 const TOOLBAR_H: f32 = 44.0;
-const NEW_SCREEN: &str = "<screen title=\"New screen\" width=\"480\" height=\"360\" padding=\"0\">\n  <constraints width=\"fill\" height=\"fill\" padding=\"16\">\n    <title id=\"heading\" text=\"Nova tela\" top=\"parent.top\" start=\"parent.start\"/>\n  </constraints>\n</screen>\n";
+const NEW_SCREEN: &str = "<screen title=\"New screen\" width=\"480\" height=\"360\" padding=\"0\">\n  <constraints width=\"fill\" height=\"fill\">\n    <title id=\"heading\" text=\"Nova tela\" top=\"parent.top\" start=\"parent.start\" margin-top=\"16\" margin-start=\"16\"/>\n  </constraints>\n</screen>\n";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Mode {

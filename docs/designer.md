@@ -86,6 +86,17 @@ Select a component and it shows:
 
 To **take a rule out**, click a filled circle.
 
+### The edge of the parent and its padding
+The green box drawn while you drag a circle is where `parent` starts: the inner edge of the
+`<constraints>`. When the container has a `padding`, the band between that box and the
+window is shaded green and labeled with its value (`padding 20`). A rule to the parent stops
+at the box, not at the window.
+
+To make the rules reach the window edge, as in Android Studio, use
+**Organize ▸ Remove the padding of the container**. The padding moves into the margins of the
+components held to the parent, so nothing moves on the screen, and from then on the parent's
+edge is the window's. New screens and new projects already start with no padding.
+
 ### Move
 Drag the component.
 - With one anchor on an axis, the drag changes the margin.
@@ -131,6 +142,8 @@ align to it.
 | **Align to the first ▸** Left edges / Right edges / Top edges / Bottom edges / Horizontal centers / Vertical centers / Text baselines | Each other selected component gets the rule that puts its side on the same side of the first one (`start="name.start"`, `baseline="name"`…). |
 | **Chain ▸** Horizontal or vertical: spread / spread-inside / packed | Links the selection to each other in both directions, in the order they are on the screen, with the ends held to the parent. The first one gets `chain-h` (or `chain-v`). |
 | **Wrap in ▸** Column / Row / Stack / Constraints | Puts the selection inside a new container. In a `<constraints>`, the new container is held to the nearest edges of the parent, where the selection was. In a column, row or stack, the components lose their own rules and follow the container instead. The selection must be one after the other in the file (see the tree). |
+| **Narrow screens (up to 599) ▸** Hide / Stretch / Put below the first | Writes `<set>` tags in the `<variant max-width="599">` of the screen (made at its end when it is not there): hide the selection on narrow screens, stretch it from edge to edge, or stack it below the first one. |
+| **Remove the padding of the container** | The padding of the `<constraints>` goes into the margins of the components held to its edges. Nothing moves, and the rules then reach the edge of the container (the window). |
 | **Clear the rules of the selection** | Takes out the anchors, margins, biases and chains of the selection. A `match` size becomes the size it had. |
 | **Clear all the rules** | The same, for every component in every `<constraints>`. |
 | **Infer rules** | Each component with no rule on an axis gets one: to the nearest component before it, or to the parent. The margin is the distance it has now. |
@@ -159,6 +172,13 @@ picture or a button floating on a list.
 - **RTL** (right to left) lays the screen out as in Arabic or Hebrew: `start` and `end` change
   sides.
 
+### Variants
+A screen can have other values for other sizes (`<variant>`, the alternative layouts of
+Android; see §10 of the format). The bar over the screen says which variant holds at the size
+of the preview: pick **Compact** to see the narrow one. Editing in the designer always
+changes the base attributes. To change a variant, use **Organize ▸ Narrow screens** or write
+its `<set>` tags in the code.
+
 ## 6. Warnings
 
 The strip under the screen lists what the rules cannot place:
@@ -179,6 +199,16 @@ Design. Split is the default. It is the same designer, editing the text of the t
 
 **Open in Glove Forms** opens the file in its own window.
 
+In the Code and Split modes, the editor completes the `.gform` as you type, with no language
+server needed:
+- after `<`: the tags;
+- after a blank inside a tag: the attributes that tag takes and does not have yet;
+- inside the quotes: the values. Anchors get `parent.top` and `id.bottom` with the ids of the
+  screen (after the dot, only the sides). Sizes get `wrap`, `fill`, `match`. You also get
+  `yes`/`no`, the chain styles and the theme colors.
+
+The keyboard goes to the designer when your last click was on it, and to the code otherwise.
+
 A new project with a screen: **File ▸ New Project ▸ Rust ▸ Glove Forms**. The screen is
 `screens/main.gform`, and the window takes its size from the `<screen>`.
 
@@ -190,9 +220,12 @@ A new project with a screen: **File ▸ New Project ▸ Rust ▸ Glove Forms**. 
 | Ctrl+Z / Ctrl+Shift+Z (Ctrl+Y) | Undo / redo (one step per drag or per change of the menu) |
 | Ctrl+1 / Ctrl+2 / Ctrl+3 | Code / Split / Design |
 | Ctrl+T | Design or Test |
-| Delete | Delete the selection |
+| Delete | Delete the selection (all of it) |
 | Esc | Deselect |
 | Shift+click | Add to (or remove from) the selection |
+| ← → ↑ ↓ (Shift: 8 points) | Move the selection in a `<constraints>` (its margins or bias follow) |
+| Ctrl+C / Ctrl+X / Ctrl+V | Copy, cut and paste components (the text of their tags; repeated ids are dropped from the copy) |
+| Ctrl+D | Duplicate the selection (the copy appears a little to the side) |
 | Right button | The Organize menu |
 
 ## 9. Old files in Portuguese
