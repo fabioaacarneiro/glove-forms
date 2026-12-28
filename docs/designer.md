@@ -44,6 +44,12 @@ The left panel:
   search box to find one.
 - **Tree:** every component of the file, inside its container. A click selects one, and a dot
   marks one with a warning.
+- **The groups of the palette** open and close with a click on their title (a search shows
+  them all). The triangle beside a container in the tree closes its children, and the title
+  **Tree** closes the whole tree, so the palette gets the room.
+- **Drag the right edge** of the panel to make it wider or narrower, and the line between the
+  palette and the tree to give one more room than the other, as in the side panel of Glove
+  Code.
 
 The right panel:
 - **Rules box:** shown for a component inside a `<constraints>` (see §3).
@@ -86,6 +92,19 @@ Select a component and it shows:
 
 To **take a rule out**, click a filled circle.
 
+**How a rule is drawn** (the same picture as Android Studio):
+
+```
+parent |------20------|\/\/\/\/\/\/\/\/[ Button ]
+        the margin (fixed)  the spring (free room)
+```
+
+- From the target, the **margin** is a straight line with a bar at each end, and its number:
+  a fixed length.
+- What is left up to the component is a **spring**: room that is not fixed. It appears when
+  the component is held between two rules that pull against each other (it is centered, or
+  placed by its bias). A component held on one side only shows just the straight line.
+
 ### The edge of the parent and its padding
 The green box drawn while you drag a circle is where `parent` starts: the inner edge of the
 `<constraints>`. When the container has a `padding`, the band between that box and the
@@ -106,8 +125,10 @@ Drag the component.
 - With no anchor on an axis, the designer makes one to the parent.
 
 ### Size
-Drag a corner handle to set a fixed size. In the rules box, click the symbol inside the box to
-cycle the mode of each axis:
+Drag a corner handle to set a fixed size. In the rules box, click the line of an axis to
+cycle its mode: the whole line across the box (the springs of the sides too) for the width,
+the line down for the height. Under the pointer, the line gets thicker and the symbol takes
+the color of the accent, and a tip says the mode now:
 
 | Symbol | Mode | XML |
 |---|---|---|
@@ -115,6 +136,10 @@ cycle the mode of each axis:
 | arrows in | as big as the content | `width="wrap"` |
 | springs | between the anchors | `width="match"` |
 | arrows out | the whole parent | `width="fill"` |
+
+To **undo a stretch**, use **Organize ▸ Stretch ▸ Width of the content** (or **Height of the
+content**): the size goes back to `wrap` and the anchors stay. **Stretch** itself keeps the
+anchors a component already has, and only holds to the parent the sides without one.
 
 ### The rules box
 It is a picture of the component with its four sides, like the one in Android Studio:
@@ -138,7 +163,8 @@ align to it.
 |---|---|
 | **Anchor to the parent ▸** Left / Right / Top / Bottom / All four sides | Holds that side to the edge of the parent, with the margin of where it is now. |
 | **Center ▸** Horizontally / Vertically / Both | Holds both sides to the parent with no margin and no bias: in the middle. |
-| **Stretch ▸** Horizontally / Vertically | Holds both sides to the parent and sets the size to `match`. The component fills the space and follows the window. |
+| **Stretch ▸** Horizontally / Vertically | Sets the size to `match` between the anchors the component has; a side without one is held to the parent. The component fills the space and follows the window. |
+| **Stretch ▸** Width / Height of the content | The way back: the size is `wrap` again, the anchors stay. |
 | **Align to the first ▸** Left edges / Right edges / Top edges / Bottom edges / Horizontal centers / Vertical centers / Text baselines | Each other selected component gets the rule that puts its side on the same side of the first one (`start="name.start"`, `baseline="name"`…). |
 | **Chain ▸** Horizontal or vertical: spread / spread-inside / packed | Links the selection to each other in both directions, in the order they are on the screen, with the ends held to the parent. The first one gets `chain-h` (or `chain-v`). |
 | **Wrap in ▸** Column / Row / Stack / Constraints | Puts the selection inside a new container. In a `<constraints>`, the new container is held to the nearest edges of the parent, where the selection was. In a column, row or stack, the components lose their own rules and follow the container instead. The selection must be one after the other in the file (see the tree). |
