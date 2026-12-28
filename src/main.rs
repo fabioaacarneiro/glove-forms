@@ -198,6 +198,11 @@ impl Designer {
                 }
             }
             "infer" => self.studio.infer(None),
+            "zoom_in" => self.studio.zoom("in"),
+            "zoom_out" => self.studio.zoom("out"),
+            "zoom_actual" => self.studio.zoom("actual"),
+            "zoom_fit" => self.studio.zoom("fit"),
+            "rulers" => self.studio.rulers = !self.studio.rulers,
             "mode_code" => self.mode = Mode::Code,
             "mode_split" => self.mode = Mode::Split,
             "mode_design" => self.mode = Mode::Design,
@@ -441,6 +446,14 @@ impl App for Designer {
                     item("test", tr!("Desenhar ou Testar"), "Ctrl+T"),
                     item("infer", tr!("Inferir Regras"), ""),
                     MenuItem::submenu(tr!("Organizar"), self.studio.organize_items()),
+                    MenuItem::Separator,
+                    // Without the shortcuts in the menu: the keys are the designer's (Ctrl+=,
+                    // Ctrl+−, Ctrl+0), and a menu with them would take them twice.
+                    item("zoom_in", tr!("Aumentar o Zoom (Ctrl+=)"), ""),
+                    item("zoom_out", tr!("Diminuir o Zoom (Ctrl+−)"), ""),
+                    item("zoom_actual", tr!("Tamanho Real (100%)"), ""),
+                    item("zoom_fit", tr!("Ajustar à Vista (Ctrl+0)"), ""),
+                    item("rulers", tr!("Réguas"), "").checked(self.studio.rulers),
                 ],
             ),
         ]

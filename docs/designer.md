@@ -172,6 +172,23 @@ picture or a button floating on a list.
 - **RTL** (right to left) lays the screen out as in Arabic or Hebrew: `start` and `end` change
   sides.
 
+### Zoom and rulers
+The screen opens **fitted**: the whole window in view, never above 100%. A Full HD screen is
+shown smaller, not squeezed: its rules lay out at its real size.
+
+- **Zoom:** Ctrl with the wheel (or two fingers pinching on the touchpad) zooms about the
+  pointer: the point under it stays in place. Ctrl+= and Ctrl+− step through 25%, 33%, 50%,
+  67%, 75%, 100%, 125%, 150%, 200%, 300%, 400% and 800% (10% the least). Ctrl+0 fits again.
+- **The zoom box**, in the lower right corner of the view: − and +, the percentage (a click
+  goes to 100%) and **Fit**. The same items are in the **Screen** menu.
+- **Moving the view** when the screen is larger than it: the wheel (Shift with the wheel: to the
+  sides), or drag with the middle button.
+- **The rulers**, along the top and the left, count points of the screen from its corner (0 is
+  the edge of the window, under the title bar). The span of the selection is marked on them in
+  the color of the accent, and a line follows the pointer. **Screen ▸ Rulers** hides them.
+- Everything works zoomed: selecting, dragging, the anchors, and the Test mode (the fields,
+  the lists).
+
 ### Variants
 A screen can have other values for other sizes (`<variant>`, the alternative layouts of
 Android; see §10 of the format). The bar over the screen says which variant holds at the size
@@ -226,6 +243,9 @@ A new project with a screen: **File ▸ New Project ▸ Rust ▸ Glove Forms**. 
 | ← → ↑ ↓ (Shift: 8 points) | Move the selection in a `<constraints>` (its margins or bias follow) |
 | Ctrl+C / Ctrl+X / Ctrl+V | Copy, cut and paste components (the text of their tags; repeated ids are dropped from the copy) |
 | Ctrl+D | Duplicate the selection (the copy appears a little to the side) |
+| Ctrl+= / Ctrl+− / Ctrl+0 | Zoom in / out / fit |
+| Ctrl+wheel, pinch | Zoom about the pointer |
+| Wheel, Shift+wheel, middle button dragged | Move the view |
 | Right button | The Organize menu |
 
 ## 9. Old files in Portuguese
