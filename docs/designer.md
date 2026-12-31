@@ -290,6 +290,15 @@ and act as in the app.
 
 The warnings of the menus are in section 6.
 
+## 5c. Style
+
+A screen with a `<style>` (see `.gform` §11c in glove-ui) is drawn in the designer as the app
+draws it: the background of the screen, the colors, the round keys, the sizes of the letters.
+The `:hover` and `:active` rules work in **Test**: move the mouse over a key and press it.
+Write the style in **Code** (or in Glove Code, with the completion of the tags); a mistake in
+the CSS shows its line, as any error of the file. The `class` of a component is in the
+properties box with the other common attributes.
+
 ## 6. Warnings
 
 The strip under the screen lists what the rules cannot place:
