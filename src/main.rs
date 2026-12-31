@@ -326,6 +326,8 @@ impl App for Designer {
         }
         self.toolbar(ui, w);
         let body = Rect::new(0.0, TOOLBAR_H, w, h - TOOLBAR_H);
+        // The `<style src>` of the screen are read from its folder.
+        self.studio.set_dir(self.path.as_deref().and_then(Path::parent));
         match self.mode {
             Mode::Code => self.code(ui, body),
             Mode::Split => {

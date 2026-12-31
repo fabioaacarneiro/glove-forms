@@ -292,11 +292,12 @@ The warnings of the menus are in section 6.
 
 ## 5c. Style
 
-A screen with a `<style>` (see `.gform` §11c in glove-ui) is drawn in the designer as the app
-draws it: the background of the screen, the colors, the round keys, the sizes of the letters.
-The `:hover` and `:active` rules work in **Test**: move the mouse over a key and press it.
-Write the style in **Code** (or in Glove Code, with the completion of the tags); a mistake in
-the CSS shows its line, as any error of the file. The `class` of a component is in the
+A screen with a style (`<style src="../styles/main.css"/>`, see `.gform` §11c in glove-ui) is
+drawn in the designer as the app draws it: the background of the screen, the colors, the round
+keys, the sizes of the letters. The file is read from the folder of the screen: save a new
+screen first. Change the `.css` in Glove Code (or in any editor) and save it: the designer draws
+the screen again. The `:hover` and `:active` rules work in **Test**: move the mouse over a key
+and press it. A mistake in the CSS shows the file and its line. The `class` of a component is in the
 properties box with the other common attributes.
 
 ## 6. Warnings
