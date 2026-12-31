@@ -297,6 +297,16 @@ fixo", and the corner of the window cannot be dragged (the app cannot be resized
 with `resize="scale"` grows as a whole when the corner is dragged: the keys and the letters with
 the window, as in the app.
 
+### The properties box
+
+An attribute with known values is not typed:
+
+- Yes/no, visibility, `resize`, the chains, the orientation and the side of a barrier are a
+  list to choose from. "—" takes the attribute out of the file, back to the default.
+- The size (`wrap`, `fill`, `match`, a percent), the color and the alignment are a field with a
+  ▾ list beside it. Choose a value from the list, or type another, such as a number or
+  `#ff9f0a`.
+
 ## 5c. Style
 
 A screen with a style (`<style src="../styles/main.css"/>`, see `.gform` §11c in glove-ui) is
