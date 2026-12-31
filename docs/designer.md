@@ -290,6 +290,13 @@ and act as in the app.
 
 The warnings of the menus are in section 6.
 
+### A window of a fixed size, a window that grows
+
+A screen with `resizable="no"` is shown at the size of its file: the box of sizes says "Tamanho
+fixo", and the corner of the window cannot be dragged (the app cannot be resized either). A screen
+with `resize="scale"` grows as a whole when the corner is dragged: the keys and the letters with
+the window, as in the app.
+
 ## 5c. Style
 
 A screen with a style (`<style src="../styles/main.css"/>`, see `.gform` §11c in glove-ui) is
