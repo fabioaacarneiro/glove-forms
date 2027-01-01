@@ -6,7 +6,7 @@ exclude = ["ui"]
 [package]
 name = "glove-forms"
 # The version of Glove Forms (its own, like Glove Code).
-version = "0.3.17"
+version = "0.3.18"
 edition = "2024"
 rust-version = "1.89"
 license = "GPL-3.0-or-later"
